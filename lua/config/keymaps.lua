@@ -34,5 +34,5 @@ vim.keymap.set("n", "<leader>cf", function()
 	require("conform").format()
 end, { desc = "Format file using conform" })
 
-local theme_selector = require("config.themes")
-vim.keymap.set("n", "<leader>ct", theme_selector.select_theme, { desc = "Select Colorscheme" })
+-- local theme_selector = require("config.theme_select")
+-- vim.keymap.set("n", "<leader>ct", theme_selector.select_theme, { desc = "Select Colorscheme" })

@@ -22,18 +22,16 @@ require("config.options")
 require("config.keymaps")
 require("config.lsps")
 
-local themes = require("config.themes")
-
 require("lazy").setup({
 	spec = {
 		{ import = "plugins" },
 		{ import = "plugins/themes" },
 	},
-	install = { colorscheme = { themes.theme } },
+	install = { colorscheme = { "tokyonight-storm" } },
 	checker = { enabled = true },
 })
 
 -- Directory-specific overrides
 require("config.directory_overrides.pt3")
 
-vim.cmd.colorscheme(themes.theme)
+vim.cmd.colorscheme("tokyonight-storm")

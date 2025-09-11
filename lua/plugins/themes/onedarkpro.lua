@@ -1,5 +1,6 @@
 return {
 	"olimorris/onedarkpro.nvim",
-	lazy = true,
-	themes = { "onedark", "vaporwave" },
+	keys = {
+		require("helpers.select_theme"),
+	},
 }
