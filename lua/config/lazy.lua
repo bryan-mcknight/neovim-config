@@ -33,5 +33,3 @@ require("lazy").setup({
 
 -- Directory-specific overrides
 require("config.directory_overrides.pt3")
-
-vim.cmd.colorscheme("tokyonight-storm")

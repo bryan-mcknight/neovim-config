@@ -34,5 +34,13 @@ return {
 		vim.keymap.set("n", "<leader>gp", function()
 			builtin.live_grep({ cwd = "~/Projects/Coding" })
 		end, { desc = "Grep project files (Coding dir)" })
+
+		-- 🎨 Colorscheme picker (persistent via _color/autocmd)
+		vim.keymap.set("n", "<leader>ct", function()
+			builtin.colorscheme({
+				enable_preview = true,
+				ignore_builtins = true,
+			})
+		end, { desc = "Select Colorscheme" })
 	end,
 }
