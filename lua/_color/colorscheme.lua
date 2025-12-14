@@ -1,3 +1,3 @@
 return function()
-	vim.cmd([[colorscheme onedark_vivid]])
+	vim.cmd([[colorscheme tokyonight-storm]])
 end
