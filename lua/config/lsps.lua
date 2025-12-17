@@ -39,12 +39,4 @@ do
   end
 end
 
-local servers = {
-  "lua_ls",
-  "ruby_lsp",
-  "tailwindcss",
-}
-
-for _, server in ipairs(servers) do
-  vim.lsp.enable(server)
-end
+vim.lsp.enable({ "lua_ls", "ruby_lsp", "tailwindcss" })
