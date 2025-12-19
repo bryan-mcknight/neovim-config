@@ -4,6 +4,7 @@ return {
 	opts = {
 
 		dashboard = {
+			width = 80,
 			sections = {
 				{ section = "header" },
 				{ icon = " ", title = "Keymaps", section = "keys", indent = 2, padding = 1 },
