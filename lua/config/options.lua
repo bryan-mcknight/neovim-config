@@ -8,6 +8,8 @@ vim.opt.cmdheight = 0
 
 vim.opt.termguicolors = true
 
+vim.o.autocomplete = true
+
 -- Set to true if you have a Nerd Font installed and selected in the terminal
 vim.g.have_nerd_font = true
 
