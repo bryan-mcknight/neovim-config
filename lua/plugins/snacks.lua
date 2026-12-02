@@ -20,6 +20,11 @@ return {
 					},
 					indent = 2,
 					padding = 1,
+					action = function(dir)
+						vim.fn.chdir(dir)
+						vim.cmd("enew")
+						vim.cmd("Neotree dir=" .. vim.fn.fnameescape(dir))
+					end,
 				},
 				{ section = "startup" },
 			},

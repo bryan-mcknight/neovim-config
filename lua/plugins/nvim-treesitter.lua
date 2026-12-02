@@ -1,26 +1,29 @@
 return {
 	"nvim-treesitter/nvim-treesitter",
-	branch = "master",
+	branch = "main",
+	lazy = false,
 	build = ":TSUpdate",
 	config = function()
-		local configs = require("nvim-treesitter.configs")
+		local ensure_installed = { "c", "caddy", "dockerfile", "lua", "vim", "vimdoc", "javascript", "html", "ruby" }
+		require("nvim-treesitter").install(ensure_installed)
 
-		configs.setup({
-			ensure_installed = { "c", "caddy", "dockerfile", "lua", "vim", "vimdoc", "javascript", "html", "ruby" },
-			auto_install = true,
-			sync_install = false,
-			highlight = { enable = true },
-			indent = { enable = true },
-
-			incremental_selection = {
-				enable = true,
-				keymaps = {
-					init_selection = "<Enter>",
-					node_incremental = "<Enter>",
-					scope_incremental = false,
-					node_decremental = "<Backspace>",
-				},
-			},
+		vim.api.nvim_create_autocmd("FileType", {
+			pattern = ensure_installed,
+			callback = function()
+				vim.treesitter.start()
+				vim.bo.indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+			end,
 		})
+
+		local function increment_selection()
+			if vim.treesitter.get_parser(nil, nil, { error = false }) then
+				require("vim.treesitter._select").select_parent(vim.v.count1)
+			end
+		end
+		local function decrement_selection()
+			require("vim.treesitter._select").select_child(vim.v.count1)
+		end
+		vim.keymap.set({ "n", "x" }, "<Enter>", increment_selection, { desc = "Increment treesitter selection" })
+		vim.keymap.set({ "n", "x" }, "<Backspace>", decrement_selection, { desc = "Decrement treesitter selection" })
 	end,
 }
