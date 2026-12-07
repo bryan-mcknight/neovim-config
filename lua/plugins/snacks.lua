@@ -14,9 +14,10 @@ return {
 					section = "projects",
 					dirs = {
 						"~/.config/nvim/",
-						"~/Projects/work/pt3/",
-						"~/Projects/work/rimcor-inspection-app/",
-						"~/Projects/work/talent-dynamics/",
+						"/home/bryan/Projects/Work/pt3",
+						"/home/bryan/Projects/Work/rimcor-inspection-management/",
+						"/home/bryan/Projects/Work/rimcor-time-management/"
+
 					},
 					indent = 2,
 					padding = 1,

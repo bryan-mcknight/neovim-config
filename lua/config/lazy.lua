@@ -29,12 +29,8 @@ require("lazy").setup({
 })
 
 -- Directory-specific overrides
-local cwd = vim.fn.getcwd()
 local project_overrides = { "pt3" }
 
 for _, name in ipairs(project_overrides) do
-	if cwd:match("/" .. name) then
-		require("config.directory_overrides." .. name)
-		break
-	end
+	require("config.directory_overrides." .. name)
 end
