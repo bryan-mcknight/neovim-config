@@ -42,6 +42,7 @@ return {
 				auto_show = true,
 				auto_show_delay_ms = 500,
 			},
+			list = { max_items = 50 },
 		},
 
 		signature = { enabled = true },

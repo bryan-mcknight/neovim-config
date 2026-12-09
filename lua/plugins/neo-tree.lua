@@ -23,6 +23,7 @@ return {
 			},
 		},
 		filesystem = {
+			use_libuv_file_watcher = true,
 			components = {
 				name = function(config, node, state)
 					local cc = require("neo-tree.sources.common.components")

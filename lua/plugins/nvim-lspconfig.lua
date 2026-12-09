@@ -116,5 +116,59 @@ return {
 				},
 			},
 		})
+
+		-- Resolve version-sensitive servers through mise, picking the right
+		-- runtime version per project from config.projects instead of a
+		-- .mise.toml file in the project root.
+		local projects = require("config.projects")
+
+		local function mise_cmd(tool, ...)
+			local extra_args = { ... }
+			return function(dispatchers, config)
+				local project = projects.find(config.root_dir or "")
+				-- `mise exec` (not `mise which` + raw exec) so PATH itself
+				-- carries mise's ruby/node bin dir. ruby_lsp in particular
+				-- re-execs itself as `bundle exec ruby-lsp` internally,
+				-- which does a bare PATH lookup for `bundle` -- without
+				-- this, that lookup falls through to the system Ruby.
+				local cmd = { "mise", "exec", "--", tool }
+				for _, arg in ipairs(extra_args) do
+					table.insert(cmd, arg)
+				end
+				return vim.lsp.rpc.start(cmd, dispatchers, {
+					cwd = config.root_dir,
+					env = projects.mise_env(project),
+				})
+			end
+		end
+
+		vim.lsp.config("ruby_lsp", { cmd = mise_cmd("ruby-lsp") })
+		vim.lsp.config("tailwindcss", { cmd = mise_cmd("tailwindcss-language-server", "--stdio") })
+		vim.lsp.config("elixirls", { cmd = mise_cmd("elixir-ls") })
+
+		-- typescript-language-server doesn't bundle `typescript` and mise
+		-- installs each npm tool in its own isolated directory, so it can't
+		-- find it on its own; point tsserver.path at mise's npm:typescript
+		-- install via initializationOptions (there's no CLI flag for this).
+		-- Pinned below 7.x: TS 7 is the new native (Go) compiler and no
+		-- longer ships lib/tsserver.js, which typescript-language-server
+		-- requires.
+		local typescript_lib = vim.fn.system("mise where npm:typescript"):gsub("%s+$", "") .. "/node_modules/typescript/lib"
+		vim.lsp.config("ts_ls", {
+			cmd = mise_cmd("typescript-language-server", "--stdio"),
+			init_options = {
+				tsserver = { path = typescript_lib },
+				-- Without a jsconfig/tsconfig restricting the project,
+				-- tsserver otherwise suggests every exported symbol from
+				-- every JS file in the project (e.g. every Stimulus
+				-- controller) for any bare identifier completion.
+				preferences = { includeCompletionsForModuleExports = false },
+			},
+		})
+
+		-- vim.lsp.config() only defines a server; mason-lspconfig auto-enables
+		-- Mason-managed servers, but these aren't Mason-managed, so they need
+		-- an explicit enable or they never attach to any buffer.
+		vim.lsp.enable({ "ruby_lsp", "tailwindcss", "ts_ls", "elixirls" })
 	end,
 }

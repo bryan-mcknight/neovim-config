@@ -27,10 +27,3 @@ require("lazy").setup({
 	install = { colorscheme = { "tokyonight" } },
 	checker = { enabled = true },
 })
-
--- Directory-specific overrides
-local project_overrides = { "pt3" }
-
-for _, name in ipairs(project_overrides) do
-	require("config.directory_overrides." .. name)
-end
