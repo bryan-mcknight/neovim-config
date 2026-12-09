@@ -1,9 +1,6 @@
 return {
 	"neovim/nvim-lspconfig",
 	dependencies = {
-		-- Useful status updates for LSP.
-		{ "j-hui/fidget.nvim", opts = {} },
-		-- Allows extra capabilities provided by blink.cmp
 		"saghen/blink.cmp",
 	},
 	config = function()
@@ -25,23 +22,8 @@ return {
 				map("gW", require("telescope.builtin").lsp_dynamic_workspace_symbols, "Open Workspace Symbols")
 				map("grt", require("telescope.builtin").lsp_type_definitions, "[G]oto [T]ype Definition")
 
-				---@param client vim.lsp.Client
-				---@param method vim.lsp.protocol.Method
-				---@param bufnr? integer
-				---@return boolean
-				local function client_supports_method(client, method, bufnr)
-					return client:supports_method(method, bufnr)
-				end
-
 				local client = vim.lsp.get_client_by_id(event.data.client_id)
-				if
-					client
-					and client_supports_method(
-						client,
-						vim.lsp.protocol.Methods.textDocument_documentHighlight,
-						event.buf
-					)
-				then
+				if client and client:supports_method("textDocument/documentHighlight", event.buf) then
 					local highlight_augroup = vim.api.nvim_create_augroup("kickstart-lsp-highlight", { clear = false })
 					vim.api.nvim_create_autocmd({ "CursorHold", "CursorHoldI" }, {
 						buffer = event.buf,
@@ -62,10 +44,7 @@ return {
 					})
 				end
 
-				if
-					client
-					and client_supports_method(client, vim.lsp.protocol.Methods.textDocument_inlayHint, event.buf)
-				then
+				if client and client:supports_method("textDocument/inlayHint", event.buf) then
 					map("<leader>th", function()
 						vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled({ bufnr = event.buf }))
 					end, "[T]oggle Inlay [H]ints")
@@ -111,7 +90,6 @@ return {
 		vim.lsp.config("lua_ls", {
 			settings = {
 				Lua = {
-					diagnostics = { globals = { "vim" } },
 					workspace = { checkThirdParty = false },
 				},
 			},
@@ -142,7 +120,16 @@ return {
 			end
 		end
 
-		vim.lsp.config("ruby_lsp", { cmd = mise_cmd("ruby-lsp") })
+		-- ruby-lsp has to live in each project's own Ruby (it re-execs
+		-- itself inside that project's bundle), so install it into
+		-- whichever Ruby mise resolves on first use. Install output goes
+		-- to stderr because stdout is the LSP channel.
+		local ruby_lsp_launcher = [[
+bindir=$(ruby -e 'print Gem.bindir') || exit 1
+[ -x "$bindir/ruby-lsp" ] || gem install ruby-lsp 1>&2 || exit 1
+exec "$bindir/ruby-lsp"
+]]
+		vim.lsp.config("ruby_lsp", { cmd = mise_cmd("sh", "-c", ruby_lsp_launcher) })
 		vim.lsp.config("tailwindcss", { cmd = mise_cmd("tailwindcss-language-server", "--stdio") })
 		vim.lsp.config("elixirls", { cmd = mise_cmd("elixir-ls") })
 

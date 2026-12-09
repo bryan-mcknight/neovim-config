@@ -1,56 +1,44 @@
+local function builtin(picker, opts)
+	return function()
+		require("telescope.builtin")[picker](opts)
+	end
+end
+
 return {
 	"nvim-telescope/telescope.nvim",
+	cmd = "Telescope",
 	dependencies = {
 		"nvim-lua/plenary.nvim",
 		{ "nvim-telescope/telescope-fzf-native.nvim", build = "make" },
 	},
-
-	config = function()
-		local builtin = require("telescope.builtin")
-		require("telescope").setup({
-			extensions = {
-				fzf = {
-					fuzzy = true,
-					override_generic_sorter = true,
-					override_file_sorter = true,
-					case_mode = "smart_case",
-				},
+	keys = {
+		{ "<leader><leader>", builtin("find_files"), desc = "Find files" },
+		{ "<leader>/", builtin("live_grep"), desc = "Live grep root" },
+		{ "<leader>fb", builtin("buffers"), desc = "Find buffers" },
+		{ "<leader>fh", builtin("help_tags"), desc = "Search Neovim help" },
+		{ "<leader>r", builtin("resume"), desc = "Resume previous search" },
+		{ "<leader>fn", builtin("find_files", { cwd = vim.fn.stdpath("config") }), desc = "Find Neovim config files" },
+		{ "<leader>gn", builtin("live_grep", { cwd = vim.fn.stdpath("config") }), desc = "Grep Neovim config files" },
+		{ "<leader>fp", builtin("find_files", { cwd = "~/Projects/Coding" }), desc = "Find project files (Coding dir)" },
+		{ "<leader>gp", builtin("live_grep", { cwd = "~/Projects/Coding" }), desc = "Grep project files (Coding dir)" },
+		{
+			"<leader>ct",
+			builtin("colorscheme", { enable_preview = true, ignore_builtins = true }),
+			desc = "Select Colorscheme",
+		},
+	},
+	opts = {
+		extensions = {
+			fzf = {
+				fuzzy = true,
+				override_generic_sorter = true,
+				override_file_sorter = true,
+				case_mode = "smart_case",
 			},
-		})
+		},
+	},
+	config = function(_, opts)
+		require("telescope").setup(opts)
 		require("telescope").load_extension("fzf")
-
-		-- Just your custom keymaps — no config changes
-		vim.keymap.set("n", "<leader><leader>", builtin.find_files, { desc = "Find files" })
-		vim.keymap.set("n", "<leader>/", builtin.live_grep, { desc = "Live grep root" })
-		vim.keymap.set("n", "<leader>fb", builtin.buffers, { desc = "Find buffers" })
-		vim.keymap.set("n", "<leader>h", builtin.help_tags, { desc = "Search Neovim help" })
-		vim.keymap.set("n", "<leader>r", builtin.resume, { desc = "Resume previous search" })
-
-		-- Search Neovim config files
-		vim.keymap.set("n", "<leader>fn", function()
-			builtin.find_files({ cwd = vim.fn.stdpath("config") })
-		end, { desc = "Find Neovim config files" })
-
-		-- Grep Neovim config
-		vim.keymap.set("n", "<leader>gn", function()
-			builtin.live_grep({ cwd = vim.fn.stdpath("config") })
-		end, { desc = "Grep Neovim config files" })
-
-		-- Reference project search (~/Projects/Coding/)
-		vim.keymap.set("n", "<leader>fp", function()
-			builtin.find_files({ cwd = "~/Projects/Coding" })
-		end, { desc = "Find project files (Coding dir)" })
-
-		vim.keymap.set("n", "<leader>gp", function()
-			builtin.live_grep({ cwd = "~/Projects/Coding" })
-		end, { desc = "Grep project files (Coding dir)" })
-
-		-- 🎨 Colorscheme picker (persistent via _color/autocmd)
-		vim.keymap.set("n", "<leader>ct", function()
-			builtin.colorscheme({
-				enable_preview = true,
-				ignore_builtins = true,
-			})
-		end, { desc = "Select Colorscheme" })
 	end,
 }

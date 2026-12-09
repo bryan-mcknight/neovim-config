@@ -1,6 +1,5 @@
 return {
 	"kdheepak/lazygit.nvim",
-	lazy = true,
 	cmd = {
 		"LazyGit",
 		"LazyGitConfig",
@@ -8,17 +7,12 @@ return {
 		"LazyGitFilter",
 		"LazyGitFilterCurrentFile",
 	},
-	-- optional for floating window border decoration
 	dependencies = {
 		"nvim-lua/plenary.nvim",
 	},
-
-	-- setting the keybinding for LazyGit with 'keys' is recommended in
-	-- order to load the plugin when the command is run for the first time
 	keys = {
 		{ "<leader>lg", "<cmd>LazyGit<cr>", desc = "LazyGit" },
 	},
-
 	init = function()
 		vim.g.lazygit_on_exit_callback = function()
 			require("neo-tree.sources.manager").refresh("filesystem")

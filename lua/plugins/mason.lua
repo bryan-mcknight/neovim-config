@@ -5,7 +5,7 @@ return {
 	},
 	{
 		"mason-org/mason-lspconfig.nvim",
-		dependencies = { "mason-org/mason.nvim" },
+		dependencies = { "mason-org/mason.nvim", "neovim/nvim-lspconfig" },
 		opts = {},
 	},
 	{
@@ -18,6 +18,9 @@ return {
 				"docker-compose-language-service",
 				"json-lsp",
 				"marksman",
+				"stylua",
+				"prettierd",
+				"rubyfmt",
 			},
 		},
 	},

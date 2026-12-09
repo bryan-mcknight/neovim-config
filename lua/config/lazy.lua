@@ -10,7 +10,7 @@ if not vim.uv.fs_stat(lazypath) then
 		lazypath,
 	})
 	if vim.v.shell_error ~= 0 then
-		vim.api.nvim_err_writeln("Failed to clone lazy.nvim:\n" .. result)
+		vim.api.nvim_echo({ { "Failed to clone lazy.nvim:\n" .. result, "ErrorMsg" } }, true, {})
 		os.exit(1)
 	end
 end
@@ -22,8 +22,9 @@ require("config.keymaps")
 require("lazy").setup({
 	spec = {
 		{ import = "plugins" },
-		{ import = "plugins.themes" },
 	},
 	install = { colorscheme = { "tokyonight" } },
 	checker = { enabled = true },
 })
+
+require("config.colorscheme").setup()

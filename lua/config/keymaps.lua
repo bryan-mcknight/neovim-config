@@ -1,5 +1,3 @@
-vim.keymap.set("n", "<leader>e", ":Neotree toggle dir=. <CR>", { desc = "Toggle Neotree in cwd" })
-vim.keymap.set("n", "/", "/", { remap = true })
 -- Clear highlights on search when pressing <Esc> in normal mode
 --  See `:help hlsearch`
 vim.keymap.set("n", "<Esc>", "<cmd>nohlsearch<CR>")
@@ -29,10 +27,3 @@ vim.keymap.set("n", "<C-k>", "<C-w><C-k>", { desc = "Move focus to the upper win
 -- vim.keymap.set("n", "<C-S-l>", "<C-w>L", { desc = "Move window to the right" })
 -- vim.keymap.set("n", "<C-S-j>", "<C-w>J", { desc = "Move window to the lower" })
 -- vim.keymap.set("n", "<C-S-k>", "<C-w>K", { desc = "Move window to the upper" })
-
-vim.keymap.set("n", "<leader>cf", function()
-	require("conform").format()
-end, { desc = "Format file using conform" })
-
--- local theme_selector = require("config.theme_select")
--- vim.keymap.set("n", "<leader>ct", theme_selector.select_theme, { desc = "Select Colorscheme" })
